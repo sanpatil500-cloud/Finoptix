@@ -1,0 +1,5 @@
+{
+  "name": "Finoptix: All-in-One Financial Calculator",
+  "description": "A comprehensive, user-friendly financial calculator application that simplifies complex financial planning. It includes calculators for SIP, inflation, compound interest, loan EMI, and retirement planning, complete with graphical representations and calculation history.",
+  "requestFramePermissions": []
+}

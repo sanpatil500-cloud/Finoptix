@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 112 122' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='50%25' y1='0%25' x2='50%25' y2='100%25'%3E%3Cstop offset='0' stop-color='%2349C694'/%3E%3Cstop offset='1' stop-color='%2328448A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M22 0 H 112 L 102 24 H 46 L 56 54 H 102 L 92 78 H 46 L 32 122 H 0 L 22 0 Z M 27 36 a 10 10 0 1 0 0 20 a 10 10 0 0 0 0-20z M 27 66 a 10 10 0 1 0 0 20 a 10 10 0 0 0 0-20z M 27 96 a 10 10 0 1 0 0 20 a 10 10 0 0 0 0-20z' fill='url(%23a)'/%3E%3C/svg%3E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finoptix: All-in-One Financial Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Light Theme (Default) */
+      :root {
+        --color-brand-primary: #14b8a6; /* teal-500 */
+        --color-brand-secondary: #0d9488; /* teal-600 */
+        --color-background-primary: #f8fafc; /* slate-50 */
+        --color-background-secondary: #ffffff; /* white */
+        --color-card-bg: #ffffff; /* white */
+        --color-card-border: #e2e8f0; /* slate-200 */
+        --color-text-primary: #0f172a; /* slate-900 */
+        --color-text-secondary: #64748b; /* slate-500 */
+        --color-accent: #34d399; /* emerald-400 */
+        font-family: 'Inter', sans-serif;
+      }
+
+      /* Dark Theme */
+      .dark {
+        --color-brand-primary: #14b8a6; /* teal-500 */
+        --color-brand-secondary: #0f766e; /* teal-700 */
+        --color-background-primary: #0f172a; /* slate-900 */
+        --color-background-secondary: #1e293b; /* slate-800 */
+        --color-card-bg: #1e293b; /* slate-800 */
+        --color-card-border: #334155; /* slate-700 */
+        --color-text-primary: #f1f5f9; /* slate-100 */
+        --color-text-secondary: #94a3b8; /* slate-400 */
+        --color-accent: #34d399; /* emerald-400 */
+      }
+      
+      body {
+        background-color: var(--color-background-primary);
+      }
+
+      /* Custom Range Slider Styles */
+      input[type=range].form-range {
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+        cursor: pointer;
+        width: 100%;
+      }
+      input[type=range].form-range:focus {
+        outline: none;
+      }
+      /* Track */
+      input[type=range].form-range::-webkit-slider-runnable-track {
+        background-color: var(--color-card-border);
+        height: 4px;
+        border-radius: 2px;
+      }
+      input[type=range].form-range::-moz-range-track {
+        background-color: var(--color-card-border);
+        height: 4px;
+        border-radius: 2px;
+      }
+      /* Thumb */
+      input[type=range].form-range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        margin-top: -6px; /* Centers thumb on the track */
+        background-color: var(--color-brand-primary);
+        height: 16px;
+        width: 16px;
+        border-radius: 50%;
+        border: none;
+        transition: background-color 150ms ease-in-out;
+      }
+      input[type=range].form-range::-moz-range-thumb {
+        background-color: var(--color-brand-primary);
+        height: 16px;
+        width: 16px;
+        border-radius: 50%;
+        border: none;
+        transition: background-color 150ms ease-in-out;
+      }
+    </style>
+    <script>
+      // Prevents Flash of Unstyled Content (FOUC)
+      (function() {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+
+      // Updated Tailwind config to use CSS variables
+      tailwind.config = {
+        darkMode: 'class', // Enable class-based dark mode
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              'brand-primary': 'var(--color-brand-primary)',
+              'brand-secondary': 'var(--color-brand-secondary)',
+              'background-primary': 'var(--color-background-primary)',
+              'background-secondary': 'var(--color-background-secondary)',
+              'card-bg': 'var(--color-card-bg)',
+              'card-border': 'var(--color-card-border)',
+              'text-primary': 'var(--color-text-primary)',
+              'text-secondary': 'var(--color-text-secondary)',
+              'accent': 'var(--color-accent)',
+            },
+            keyframes: {
+              'fade-in-up': {
+                  '0%': { opacity: '0', transform: 'translateY(10px)' },
+                  '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+            },
+            animation: {
+                'fade-in-up': 'fade-in-up 0.5s ease-out forwards',
+            },
+          },
+        },
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "recharts": "https://aistudiocdn.com/recharts@^3.2.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="index.css">
+</head>
+  <body class="bg-background-primary text-text-primary">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
